@@ -113,7 +113,7 @@ button {
   background-color: var(--bg-primary);
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 200;
   padding: 1rem 0;
   transition: background-color var(--transition), border-color var(--transition);
 }
@@ -124,6 +124,19 @@ button {
   align-items: center;
 }
 
+/* Groups the mobile theme-toggle + hamburger on the right on mobile */
+.header-mobile-controls {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+@media (max-width: 767px) {
+  .header-mobile-controls {
+    display: flex;
+  }
+}
+
 .logo {
   font-size: 1.5rem;
   font-weight: 700;
@@ -132,6 +145,50 @@ button {
   color: var(--text-primary);
 }
 
+/* ---- Hamburger Button ---- */
+.nav-toggle-btn {
+  display: none; /* hidden on desktop */
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  padding: 4px;
+  border-radius: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 300;
+  transition: background-color var(--transition);
+}
+
+.nav-toggle-btn:hover {
+  background-color: var(--bg-secondary);
+}
+
+.nav-toggle-btn .bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-primary);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
+  transform-origin: center;
+}
+
+/* Animate bars to X when open */
+.nav-toggle-btn.is-open .bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-toggle-btn.is-open .bar:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+.nav-toggle-btn.is-open .bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---- Desktop Nav ---- */
 .navbar {
   display: flex;
   align-items: center;
@@ -142,8 +199,80 @@ button {
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-primary);
+  position: relative;
+  padding-bottom: 3px;
+  text-decoration: none;
 }
 
+/* Animated underline on hover */
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-color);
+  border-radius: 2px;
+  transition: width 0.25s ease;
+}
+
+.navbar-link:hover::after {
+  width: 100%;
+}
+
+.navbar-link:hover {
+  color: var(--text-primary);
+}
+
+/* ---- Mobile Nav overlay ---- */
+@media (max-width: 767px) {
+  .nav-toggle-btn {
+    display: flex;
+  }
+
+  .navbar {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    background-color: var(--bg-primary);
+    z-index: 250;
+
+    /* hidden state */
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .navbar.is-open {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+  }
+
+  .navbar-link {
+    font-size: 1.4rem;
+  }
+
+  /* Keep theme toggle visible alongside hamburger on mobile */
+  .navbar .theme-toggle {
+    margin-top: 1rem;
+  }
+
+  /* Hide the theme toggle inside nav on mobile; show standalone one */
+  .navbar .theme-toggle { display: none; }
+}
+
+/* Desktop: hide standalone mobile toggle */
+@media (min-width: 768px) {
+  .mobile-theme-toggle { display: none !important; }
+}
+
+/* ---- Theme Toggle ---- */
 .theme-toggle {
   display: flex;
   align-items: center;
@@ -166,11 +295,19 @@ button {
 /* Default: dark theme — show moon, hide sun */
 #sun-icon { display: none; }
 #moon-icon { display: block; }
+#sun-icon-mobile { display: none; }
+#moon-icon-mobile { display: block; }
 
-[data-theme="dark"] #sun-icon { display: none; }
-[data-theme="dark"] #moon-icon { display: block; }
-[data-theme="light"] #sun-icon { display: block; }
-[data-theme="light"] #moon-icon { display: none; }
+[data-theme="dark"] #sun-icon,
+[data-theme="dark"] #sun-icon-mobile { display: none; }
+[data-theme="dark"] #moon-icon,
+[data-theme="dark"] #moon-icon-mobile { display: block; }
+
+[data-theme="light"] #sun-icon,
+[data-theme="light"] #sun-icon-mobile { display: block; }
+[data-theme="light"] #moon-icon,
+[data-theme="light"] #moon-icon-mobile { display: none; }
+
 
 
 /*-----------------------------------*\
@@ -178,13 +315,19 @@ button {
 \*-----------------------------------*/
 
 .hero {
-  padding-top: 6rem;
+  padding-top: 3rem;
   padding-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-top: 5rem;
+  }
 }
 
 .hero .container {
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse; /* image on top on mobile */
   gap: 2rem;
 }
 
@@ -200,23 +343,35 @@ button {
 }
 
 .hero-title {
-  font-size: 2.5rem;
+  font-size: 1.9rem;
   font-family: var(--ff-secondary);
   font-style: italic;
   margin-bottom: 0.5rem;
   line-height: 1.2;
 }
 
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+}
+
 .hero-subtitle {
-  font-size: 1.25rem;
+  font-size: 1rem;
   color: var(--text-secondary);
   margin-bottom: 2rem;
   font-weight: 400;
 }
 
+@media (min-width: 768px) {
+  .hero-subtitle {
+    font-size: 1.25rem;
+  }
+}
+
 .hero-text {
   margin-bottom: 1.5rem;
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 
 .hero-text a {
@@ -230,13 +385,27 @@ button {
   text-decoration-color: var(--accent-color);
 }
 
+.hero-image-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
 .hero-image {
-  width: 100%;
-  max-width: 250px;
+  width: 160px;
+  height: 160px;
   border-radius: 1.5rem;
   object-fit: cover;
   margin: 0 auto;
 }
+
+@media (min-width: 768px) {
+  .hero-image {
+    width: 220px;
+    height: auto;
+    max-width: 250px;
+  }
+}
+
 
 .social-links {
   display: flex;
@@ -562,6 +731,11 @@ textarea.input-field {
 .navbar-link.is-active {
   color: var(--accent-color);
   font-weight: 700;
+}
+
+/* Permanent underline for active page */
+.navbar-link.is-active::after {
+  width: 100%;
 }
 
 /*-----------------------------------*\

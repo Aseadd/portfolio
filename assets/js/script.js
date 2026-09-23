@@ -2,15 +2,47 @@
 
 /**
  * Theme Toggle Logic — Default: dark
+ * Handles both the desktop toggle (#dark-mode-toggle) and
+ * the mobile standalone toggle (#dark-mode-toggle-mobile)
  */
-const themeToggleBtn = document.getElementById('dark-mode-toggle');
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+}
 
-if (themeToggleBtn) {
-  themeToggleBtn.addEventListener('click', () => {
-    const currentTheme = document.documentElement.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
+function initThemeToggle(btnId) {
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+}
+
+initThemeToggle('dark-mode-toggle');
+initThemeToggle('dark-mode-toggle-mobile');
+
+/**
+ * Hamburger Menu Toggle
+ */
+const navToggleBtn = document.getElementById('nav-toggle-btn');
+const navbar = document.querySelector('.navbar');
+
+if (navToggleBtn && navbar) {
+  navToggleBtn.addEventListener('click', () => {
+    const isOpen = navbar.classList.toggle('is-open');
+    navToggleBtn.classList.toggle('is-open', isOpen);
+    // Prevent body scroll when overlay is open
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  // Close nav when any link is clicked
+  navbar.querySelectorAll('.navbar-link').forEach(link => {
+    link.addEventListener('click', () => {
+      navbar.classList.remove('is-open');
+      navToggleBtn.classList.remove('is-open');
+      document.body.style.overflow = '';
+    });
   });
 }
 
