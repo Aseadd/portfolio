@@ -551,6 +551,164 @@ textarea.input-field {
 }
 
 /*-----------------------------------*\
+  #ACTIVE NAV & LOGO LINK
+\*-----------------------------------*/
+
+.logo-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.navbar-link.is-active {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+/*-----------------------------------*\
+  #PAGE HEADER (inner pages)
+\*-----------------------------------*/
+
+.page-section {
+  padding-top: 3rem;
+}
+
+.page-header {
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 1rem;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-family: var(--ff-secondary);
+  font-style: italic;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.page-subtitle {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+/*-----------------------------------*\
+  #HERO QUICK-LINK CARDS
+\*-----------------------------------*/
+
+.hero-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.quick-link-card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--bg-secondary);
+  transition: all var(--transition);
+  text-decoration: none;
+}
+
+.quick-link-card:hover {
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.quick-link-label {
+  font-size: 0.8rem;
+  font-family: var(--ff-mono);
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.quick-link-value {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.quick-link-arrow {
+  color: var(--accent-color);
+  font-size: 0.95rem;
+  margin-left: auto;
+}
+
+/*-----------------------------------*\
+  #CONTACT PAGE LAYOUT
+\*-----------------------------------*/
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 768px) {
+  .contact-layout {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: start;
+  }
+}
+
+.contact-section-title {
+  font-size: 1rem;
+  font-family: var(--ff-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.contact-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.contact-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.contact-info-label {
+  font-size: 0.75rem;
+  font-family: var(--ff-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.contact-info-value {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.contact-info-link {
+  font-size: 0.95rem;
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--transition);
+}
+
+.contact-info-link:hover {
+  text-decoration-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+/*-----------------------------------*\
   #FOOTER
 \*-----------------------------------*/
 

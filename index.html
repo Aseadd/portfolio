@@ -1,63 +1,43 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
-
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Addis Tsega - Full-stack Web Developer</title>
-  <meta name="description"
-    content="Results-oriented Full Stack Software Engineer with 11+ years of experience in React, Next.js, Nest.js, Node.js, and TypeScript, specializing in RESTful APIs, microservices, and scalable systems.">
-
+  <title>Addis Tsega — Full-stack Developer</title>
+  <meta name="description" content="Results-oriented Full Stack Software Engineer with 11+ years of experience in React, Next.js, Nest.js, Node.js, and TypeScript.">
   <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/css/style.css">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Georgia:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
-
-  <script>
-    // Prevent flash of wrong theme on page load
-    (function () {
-      const theme = localStorage.getItem('theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
+  <script>(function(){const t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
-
-<body id="top">
+<body>
 
   <!-- HEADER -->
   <header class="header">
     <div class="container">
-      <a href="#">
+      <a href="./index.html" class="logo-link">
         <div class="logo">Addis Tsega</div>
       </a>
-
       <nav class="navbar">
-        <a href="#about" class="navbar-link">About</a>
-        <a href="#experience" class="navbar-link">Experience</a>
-        <a href="#portfolio" class="navbar-link">Projects</a>
-        <a href="#skills" class="navbar-link">Skills</a>
-        <a href="#contact" class="navbar-link">Contact</a>
+        <a href="./index.html"      class="navbar-link" data-page="about">About</a>
+        <a href="./experience.html" class="navbar-link" data-page="experience">Experience</a>
+        <a href="./projects.html"   class="navbar-link" data-page="projects">Projects</a>
+        <a href="./skills.html"     class="navbar-link" data-page="skills">Skills</a>
+        <a href="./contact.html"    class="navbar-link" data-page="contact">Contact</a>
         <a href="https://docs.google.com/document/d/1YQbitTFfgYesZ2oQiahFlVT40JrzdqS6GYdalCBpnsQ/edit?usp=sharing"
-          target="_blank" class="navbar-link">CV</a>
-
+           target="_blank" class="navbar-link">CV</a>
         <button id="dark-mode-toggle" class="theme-toggle" aria-label="Toggle dark mode">
-          <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
-          <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
+          <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
@@ -66,62 +46,55 @@
   </header>
 
   <main>
-    <!-- HERO / ABOUT -->
-    <section class="hero" id="about">
+    <!-- ABOUT / HERO -->
+    <section class="hero">
       <div class="container">
         <div class="hero-content">
           <h1 class="hero-title">Hey, I am Addis</h1>
           <h3 class="hero-subtitle">Full-stack Developer · React, Next.js, Nest.js, Node.js, TypeScript</h3>
 
           <div class="hero-text">
-            <p>Results-oriented Software Engineer with over <strong>11 years</strong> of professional experience
-              leading, designing, building, and maintaining RESTful APIs, scalable microservices, and server-side
-              business logic for banking, fintech, and enterprise platforms.</p>
+            <p>Results-oriented Software Engineer with over <strong>11 years</strong> of professional experience leading, designing, building, and maintaining RESTful APIs, scalable microservices, and server-side business logic for banking, fintech, and enterprise platforms.</p>
             <br>
-            <p>Skilled in relational and non-relational database design and optimization, authentication/authorization,
-              secure coding practices, and CI/CD workflows. Comfortable working in Agile/Scrum environments and
-              delivering production-ready systems that meet demanding performance, availability, and data integrity
-              requirements.</p>
+            <p>Skilled in relational and non-relational database design and optimization, authentication/authorization, secure coding practices, and CI/CD workflows. Comfortable working in Agile/Scrum environments and delivering production-ready systems that meet demanding performance, availability, and data integrity requirements.</p>
             <br>
-            <p>I can help you build a product, feature, or website. If you like what you see and have a project you need
-              coded, don't hesitate to <a href="#contact">contact me</a>.</p>
+            <p>I can help you build a product, feature, or website. If you like what you see and have a project you need coded, don't hesitate to <a href="./contact.html">contact me</a>.</p>
           </div>
 
           <div class="social-links">
             <a href="https://github.com/Aseadd" target="_blank" class="social-pill">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor" stroke-width="2">
-                <path
-                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-                </path>
-              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
               <span>GitHub</span>
             </a>
             <a href="https://www.linkedin.com/in/addis-tsega/" target="_blank" class="social-pill">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor" stroke-width="2">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                <rect x="2" y="9" width="4" height="12"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
               <span>LinkedIn</span>
             </a>
             <a href="mailto:betsega23@gmail.com" class="social-pill">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor" stroke-width="2">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
               <span>betsega23@gmail.com</span>
             </a>
             <a href="tel:+251913409680" class="social-pill">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor" stroke-width="2">
-                <path
-                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 5.53 5.53l1.44-1.44a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z">
-                </path>
-              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 5.53 5.53l1.44-1.44a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
               <span>+251-913-409-680</span>
+            </a>
+          </div>
+
+          <div class="hero-quick-links">
+            <a href="./experience.html" class="quick-link-card">
+              <span class="quick-link-label">Experience</span>
+              <span class="quick-link-value">4 Roles · 11 yrs</span>
+              <span class="quick-link-arrow">&rarr;</span>
+            </a>
+            <a href="./projects.html" class="quick-link-card">
+              <span class="quick-link-label">Projects</span>
+              <span class="quick-link-value">9 Projects</span>
+              <span class="quick-link-arrow">&rarr;</span>
+            </a>
+            <a href="./skills.html" class="quick-link-card">
+              <span class="quick-link-label">Skills</span>
+              <span class="quick-link-value">20+ Technologies</span>
+              <span class="quick-link-arrow">&rarr;</span>
             </a>
           </div>
         </div>
@@ -131,373 +104,6 @@
         </div>
       </div>
     </section>
-
-    <!-- EXPERIENCE -->
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Experience</h2>
-        </div>
-
-        <div class="timeline">
-
-          <div class="timeline-item">
-            <div class="timeline-meta">
-              <span class="timeline-period">Dec 2024 – Present</span>
-              <span class="timeline-location">Turkey · Remote</span>
-            </div>
-            <div class="timeline-content">
-              <h3 class="timeline-role">Senior Software Engineer</h3>
-              <a href="#" class="timeline-company">Coimex</a>
-              <p class="timeline-tagline">B2B community and platform connecting trustworthy exporters and importers
-                worldwide.</p>
-              <ul class="timeline-bullets">
-                <li>Led, developed, and maintained a blockchain-based trading platform facilitating seamless deals
-                  between exporters and importers.</li>
-                <li>Led, developed, and deployed a WordPress CMS for a blog app supporting B2B blockchain trading
-                  services.</li>
-                <li>Led creation of an admin panel enabling efficient management of trader activities and platform
-                  operations.</li>
-                <li>Built a feature-rich Exim app allowing users to convert tokens into cryptocurrencies, enhancing
-                  usability and accessibility.</li>
-              </ul>
-              <div class="timeline-stack">
-                <span class="stack-tag">Next.js</span>
-                <span class="stack-tag">TypeScript</span>
-                <span class="stack-tag">Nest.js</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-meta">
-              <span class="timeline-period">Dec 2023 – Dec 2024</span>
-              <span class="timeline-location">Ethiopia</span>
-            </div>
-            <div class="timeline-content">
-              <h3 class="timeline-role">Senior Software Engineer</h3>
-              <a href="#" class="timeline-company">Kacha DFS</a>
-              <p class="timeline-tagline">FinTech company working on mobile money in Ethiopia.</p>
-              <ul class="timeline-bullets">
-                <li>Designed, developed, and maintained a digital saving and lending platform serving over <strong>1
-                    million users</strong> and processing <strong>ETB 200 million</strong> in transactions annually.
-                </li>
-                <li>Led development of a scalable platform, optimizing product performance by <strong>20%</strong> and
-                  enabling increased company revenue.</li>
-                <li>Implemented risk assessment and monitoring models using React.js to evaluate loan applications
-                  within 24 hours, reducing default rates by <strong>15%</strong>.</li>
-                <li>Revamped customer satisfaction by <strong>25%</strong> through a user-friendly interface and
-                  streamlined onboarding process.</li>
-              </ul>
-              <div class="timeline-stack">
-                <span class="stack-tag">React.js</span>
-                <span class="stack-tag">Next.js</span>
-                <span class="stack-tag">TypeScript</span>
-                <span class="stack-tag">Nest.js</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-meta">
-              <span class="timeline-period">May 2023 – Nov 2023</span>
-              <span class="timeline-location">Ethiopia</span>
-            </div>
-            <div class="timeline-content">
-              <h3 class="timeline-role">Senior Software Engineer</h3>
-              <a href="#" class="timeline-company">eTech</a>
-              <p class="timeline-tagline">Software development and security provider.</p>
-              <ul class="timeline-bullets">
-                <li>Developed a CRM and insurance management system using Vue.js and Node.js, increasing product sales
-                  by <strong>12%</strong>.</li>
-                <li>Optimized application performance by <strong>25%</strong> using server-side rendering and caching,
-                  reducing page load times by <strong>30%</strong>.</li>
-                <li>Wrote comprehensive automation tests, reducing manual testing time by <strong>50%</strong>.</li>
-              </ul>
-              <div class="timeline-stack">
-                <span class="stack-tag">React.js</span>
-                <span class="stack-tag">Node.js</span>
-                <span class="stack-tag">PostgreSQL</span>
-                <span class="stack-tag">Sequelize ORM</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-meta">
-              <span class="timeline-period">Aug 2015 – Apr 2023</span>
-              <span class="timeline-location">Ethiopia</span>
-            </div>
-            <div class="timeline-content">
-              <h3 class="timeline-role">Software Engineer</h3>
-              <a href="#" class="timeline-company">Haramaya University</a>
-              <p class="timeline-tagline">Giant education and research organization.</p>
-              <ul class="timeline-bullets">
-                <li>Expanded a centralized student information system that reduced administrative tasks by
-                  <strong>30%</strong> and boosted data accuracy by <strong>20%</strong>.
-                </li>
-                <li>Mentored and advised over <strong>60 students</strong>, helping them achieve a 15% increase in their
-                  GPA and secure internships at top companies.</li>
-                <li>Provided academic and career guidance including resume reviews, mock interviews, and networking
-                  opportunities.</li>
-              </ul>
-              <div class="timeline-stack">
-                <span class="stack-tag">Node.js</span>
-                <span class="stack-tag">React.js</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PORTFOLIO / PROJECTS -->
-    <section class="section" id="portfolio">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Projects</h2>
-        </div>
-
-        <div class="portfolio-grid">
-
-          <div class="portfolio-card">
-            <div class="card-top">
-              <span class="card-tag">Fintech</span>
-            </div>
-            <h3 class="card-title">Digital Saving & Lending System</h3>
-            <p class="card-desc">A fintech service that processed over ETB 200 million in transactions annually,
-              providing customers with a seamless and secure way to manage their finances. Served 1M+ users.</p>
-            <div class="card-links">
-              <span class="card-link-placeholder">Kacha DFS · Production</span>
-            </div>
-          </div>
-
-          <div class="portfolio-card">
-            <div class="card-top">
-              <span class="card-tag">Fintech</span>
-            </div>
-            <h3 class="card-title">Remittance & Crowdfunding System</h3>
-            <p class="card-desc">Implemented a remittance and crowdfunding system handling over 1 million transactions
-              annually, enabling users to send and receive funds efficiently and securely.</p>
-            <div class="card-links">
-              <span class="card-link-placeholder">Enterprise · Production</span>
-            </div>
-          </div>
-
-          <div class="portfolio-card">
-            <div class="card-top">
-              <span class="card-tag">Insurance</span>
-            </div>
-            <h3 class="card-title">Insurance Management System</h3>
-            <p class="card-desc">Expanded an insurance management system dealing with over 50,000 insurance policies
-              annually, providing efficient management of customer policies, claims, and payments.</p>
-            <div class="card-links">
-              <span class="card-link-placeholder">eTech · Production</span>
-            </div>
-          </div>
-
-          <div class="portfolio-card">
-            <div class="card-top">
-              <span class="card-tag">CRM</span>
-            </div>
-            <h3 class="card-title">Customer Relationship Management</h3>
-            <p class="card-desc">Designed a CRM system that improved customer satisfaction by 25% through enhanced
-              communication and personalized service delivery.</p>
-            <div class="card-links">
-              <span class="card-link-placeholder">eTech · Production</span>
-            </div>
-          </div>
-
-          <div class="portfolio-card">
-            <div class="card-top">
-              <span class="card-tag">Blockchain</span>
-            </div>
-            <h3 class="card-title">Blockchain Trading Platform</h3>
-            <p class="card-desc">Led and developed a blockchain-based trading platform facilitating seamless deals
-              between exporters and importers globally, including an Exim app for token-to-crypto conversion.</p>
-            <div class="card-links">
-              <span class="card-link-placeholder">Coimex · Production</span>
-            </div>
-          </div>
-
-          <div class="portfolio-card">
-            <div class="card-top">
-              <span class="card-tag">Education</span>
-            </div>
-            <h3 class="card-title">Student Information Management</h3>
-            <p class="card-desc">Programmed a student information management system that streamlined administrative
-              processes by 20% and refined data accuracy by 15% across the university.</p>
-            <div class="card-links">
-              <span class="card-link-placeholder">Haramaya University · Production</span>
-            </div>
-          </div>
-
-          <div class="portfolio-card">
-            <div class="card-top">
-              <span class="card-tag">React & Rails</span>
-            </div>
-            <h3 class="card-title">Oceans and Trails Tour</h3>
-            <p class="card-desc">A full-stack travel package reservation app. Front end built with React/Redux, back end
-              with Ruby on Rails API, deployed on Netlify and Render.</p>
-            <div class="card-links">
-              <a href="https://github.com/Aseadd/oceans_and_trails_frontend" target="_blank">GitHub &rarr;</a>
-              <a href="https://oceansandtrails.netlify.app/home" target="_blank">Live Demo &rarr;</a>
-            </div>
-          </div>
-
-          <div class="portfolio-card">
-            <div class="card-top">
-              <span class="card-tag">React</span>
-            </div>
-            <h3 class="card-title">Crypto Metrics App</h3>
-            <p class="card-desc">A web application for checking real-time crypto market values. Data is fetched from the
-              Coinstate API. Built with React and deployed on Netlify.</p>
-            <div class="card-links">
-              <a href="https://github.com/Aseadd/metrics-webapp-crypto" target="_blank">GitHub &rarr;</a>
-              <a href="https://development--rad-licorice-2d6496.netlify.app/" target="_blank">Live Demo &rarr;</a>
-            </div>
-          </div>
-
-          <div class="portfolio-card">
-            <div class="card-top">
-              <span class="card-tag">Ruby on Rails</span>
-            </div>
-            <h3 class="card-title">Budget App</h3>
-            <p class="card-desc">A web application that enables users to manage their budget, create, update and remove
-              items to buy, with an overall payment summary generator.</p>
-            <div class="card-links">
-              <a href="https://github.com/Aseadd/rails-budget-app" target="_blank">GitHub &rarr;</a>
-              <a href="https://rails-budget-app.onrender.com/" target="_blank">Live Demo &rarr;</a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Skills</h2>
-        </div>
-
-        <div class="skills-groups">
-          <div class="skills-group">
-            <h4 class="skills-group-title">Languages & Frameworks</h4>
-            <div class="skills-list">
-              <span class="skill-tag">JavaScript</span>
-              <span class="skill-tag">TypeScript</span>
-              <span class="skill-tag">Node.js</span>
-              <span class="skill-tag">Express.js</span>
-              <span class="skill-tag">Next.js</span>
-              <span class="skill-tag">React.js</span>
-              <span class="skill-tag">Nest.js</span>
-              <span class="skill-tag">Laravel</span>
-              <span class="skill-tag">Ruby</span>
-              <span class="skill-tag">Ruby on Rails</span>
-            </div>
-          </div>
-          <div class="skills-group">
-            <h4 class="skills-group-title">Databases</h4>
-            <div class="skills-list">
-              <span class="skill-tag">PostgreSQL</span>
-              <span class="skill-tag">MySQL</span>
-              <span class="skill-tag">MongoDB</span>
-            </div>
-          </div>
-          <div class="skills-group">
-            <h4 class="skills-group-title">DevOps & Tooling</h4>
-            <div class="skills-list">
-              <span class="skill-tag">Git / GitHub</span>
-              <span class="skill-tag">Docker</span>
-              <span class="skill-tag">Kubernetes</span>
-              <span class="skill-tag">Jenkins</span>
-              <span class="skill-tag">CI/CD</span>
-              <span class="skill-tag">Nginx</span>
-              <span class="skill-tag">AWS</span>
-            </div>
-          </div>
-          <div class="skills-group">
-            <h4 class="skills-group-title">Testing & Quality</h4>
-            <div class="skills-list">
-              <span class="skill-tag">Jest</span>
-              <span class="skill-tag">Mocha</span>
-              <span class="skill-tag">Unit Testing</span>
-              <span class="skill-tag">Automated Regression</span>
-            </div>
-          </div>
-          <div class="skills-group">
-            <h4 class="skills-group-title">Process & Architecture</h4>
-            <div class="skills-list">
-              <span class="skill-tag">RESTful APIs</span>
-              <span class="skill-tag">Microservices</span>
-              <span class="skill-tag">Agile / Scrum</span>
-              <span class="skill-tag">JIRA</span>
-              <span class="skill-tag">SSL / Web Security</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="section-header" style="margin-top: 3rem;">
-          <h2 class="section-title">Education</h2>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-meta">
-              <span class="timeline-period">Jun 2022 – Jan 2023</span>
-              <span class="timeline-location">US · Remote</span>
-            </div>
-            <div class="timeline-content">
-              <h3 class="timeline-role">Full-Stack Web Development Program</h3>
-              <span class="timeline-company">Microverse</span>
-              <p class="timeline-tagline">Mastered programming, algorithms, data structures, and full-stack development
-                with Ruby, Rails, JavaScript, React, and Redux.</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-meta">
-              <span class="timeline-period">Sep 2018 – Sep 2020</span>
-              <span class="timeline-location">Ethiopia</span>
-            </div>
-            <div class="timeline-content">
-              <h3 class="timeline-role">MSc in Software Engineering</h3>
-              <span class="timeline-company">Addis Ababa Science & Technology University</span>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-meta">
-              <span class="timeline-period">Sep 2012 – Jul 2015</span>
-              <span class="timeline-location">Ethiopia</span>
-            </div>
-            <div class="timeline-content">
-              <h3 class="timeline-role">BSc in Software Engineering</h3>
-              <span class="timeline-company">Haramaya University</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Drop Me a Line</h2>
-        </div>
-
-        <iframe name="hiddenFrame" style="display:none;"></iframe>
-        <form class="contact-form" action="" method="post" target="hiddenFrame" id="contact-form">
-          <input type="text" name="name" id="name" placeholder="Name" required class="input-field">
-          <input type="email" name="email" id="email" placeholder="Email" required class="input-field">
-          <textarea name="message" id="message" placeholder="Message" required class="input-field"></textarea>
-          <button type="submit" class="btn-submit">Submit Message</button>
-        </form>
-      </div>
-    </section>
-
   </main>
 
   <footer class="footer">
@@ -506,7 +112,6 @@
     </div>
   </footer>
 
-  <script src="./assets/js/script.js"></script>
+  <script src="./assets/js/script.js" data-active-page="about"></script>
 </body>
-
 </html>
